@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avalanche Engineering — Water & Facility Management</title>
+<link rel="icon" type="image/png" sizes="64x64" href="https://res.cloudinary.com/df5uashml/image/upload/e_trim/c_pad,w_64,h_64,b_transparent/v1798377463/avalogo_svwtks.png">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/df5uashml/image/upload/e_trim/c_pad,w_150,h_150,b_white/c_lpad,w_180,h_180,b_white/v1798377463/avalogo_svwtks.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root {
+  --sky: #29ABE2;
+  --sky-dark: #0D8EC0;
+  --sky-light: #7DD3F0;
+  --sky-pale: #E0F4FC;
+  --sky-ultra: #F0FAFF;
+  --navy: #0A1628;
+  --navy-2: #0F1E35;
+  --black: #0C0C0E;
+  --white: #FFFFFF;
+  --grey-1: #F5F8FA;
+  --grey-2: #E8EFF4;
+  --grey-3: #C2D0DA;
+  --grey-4: #8A9BAA;
+  --grey-5: #4A5A68;
+  --text: #1A2530;
+  --text-2: #4A5A68;
+  --text-3: #8A9BAA;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-text: 'Plus Jakarta Sans', sans-serif;
+  --nav-h: 76px;
+  --max-w: 1220px;
+  --radius: 2px;
+}
+
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--text);font-family:var(--font-body);font-weight:400;line-height:1.65;overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--sky);border-radius:4px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--nav-h);z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 64px;
+  background:rgba(255,255,255,0.97);
+  border-bottom:2px solid var(--sky-pale);
+  transition:box-shadow 0.3s;
+}
+nav.scrolled{box-shadow:0 4px 32px rgba(41,171,226,0.12);}
+.nav-logo{display:flex;flex-direction:column;cursor:pointer;text-decoration:none;user-select:none;line-height:1;}
+.nav-logo-main{font-family:var(--font-display);font-size:1.55rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--navy);}
+.nav-logo-main span{color:var(--sky);}
+.nav-logo-sub{font-family:var(--font-body);font-size:0.62rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--grey-4);margin-top:1px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-family:var(--font-display);font-size:0.88rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey-5);text-decoration:none;cursor:pointer;transition:color 0.25s;position:relative;padding-bottom:3px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--sky);transition:width 0.25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--navy);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-cta{font-family:var(--font-display);font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);background:var(--sky);border:none;padding:11px 26px;cursor:pointer;transition:all 0.25s;border-radius:var(--radius);}
+.nav-cta:hover{background:var(--sky-dark);transform:translateY(-1px);}
+.menu-toggle{display:none;position:relative;width:34px;height:34px;align-items:center;justify-content:center;cursor:pointer;padding:5px;background:none;border:none;}
+.menu-toggle span{width:24px;height:2px;background:var(--navy);display:block;position:absolute;transition:transform 0.3s ease,opacity 0.3s ease;}
+.menu-toggle span:nth-child(1){transform:translateY(-7px);}
+.menu-toggle span:nth-child(2){transform:translateY(0);}
+.menu-toggle span:nth-child(3){transform:translateY(7px);}
+.menu-toggle.open span:nth-child(1){transform:translateY(0) rotate(45deg);}
+.menu-toggle.open span:nth-child(2){opacity:0;}
+.menu-toggle.open span:nth-child(3){transform:translateY(0) rotate(-45deg);}
+
+/* ── MOBILE NAV ── */
+.mobile-nav{display:none;position:fixed;inset:0;background:var(--white);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:var(--font-display);font-size:2.2rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--navy);text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.mobile-nav a:hover{color:var(--sky);}
+.mobile-close{position:absolute;top:24px;right:28px;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--grey-5);}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.page-in{animation:pageIn 0.35s ease forwards;}
+
+/* ── BUTTONS ── */
+.btn-primary{font-family:var(--font-display);font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);background:var(--sky);border:none;padding:15px 36px;cursor:pointer;transition:all 0.25s;display:inline-block;text-decoration:none;border-radius:var(--radius);}
+.btn-primary:hover{background:var(--sky-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(41,171,226,0.3);}
+.btn-outline{font-family:var(--font-display);font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--sky);background:transparent;border:2px solid var(--sky);padding:13px 34px;cursor:pointer;transition:all 0.25s;display:inline-block;border-radius:var(--radius);}
+.btn-outline:hover{background:var(--sky);color:var(--white);}
+.btn-white{font-family:var(--font-display);font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--sky-dark);background:var(--white);border:none;padding:15px 36px;cursor:pointer;transition:all 0.25s;display:inline-block;border-radius:var(--radius);}
+.btn-white:hover{background:var(--sky-pale);transform:translateY(-2px);}
+
+/* ── SECTIONS ── */
+.section{max-width:var(--max-w);margin:0 auto;padding:96px 64px;}
+.section-label{font-family:var(--font-display);font-size:0.72rem;font-weight:700;letter-spacing:0.26em;text-transform:uppercase;color:var(--sky);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-label::before{content:'';width:28px;height:2px;background:var(--sky);}
+.section-title{font-family:var(--font-display);font-size:clamp(2.2rem,3.8vw,3.4rem);font-weight:800;letter-spacing:0.02em;text-transform:uppercase;line-height:1.05;color:var(--navy);margin-bottom:16px;}
+.section-title span{color:var(--sky);}
+.section-sub{font-size:1rem;color:var(--text-2);max-width:520px;line-height:1.75;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:var(--navy);
+  position:relative;
+  overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero-photo{
+  position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1709804250377-27ce2d57209e?w=1920&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTE4fHxmYWNpbGl0eSUyMG1hbmFnZW1lbnQlMjBidXNpbmVzcyUyMHN0cmF0ZWd5fGVufDB8fDB8fHww');
+  background-size:cover;background-position:center;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg, rgba(10,22,40,0.97) 0%, rgba(10,22,40,0.9) 32%, rgba(10,22,40,0.62) 62%, rgba(10,22,40,0.35) 100%);
+}
+.hero-content{
+  position:relative;z-index:10;
+  max-width:var(--max-w);margin:0 auto;
+  padding:calc(var(--nav-h) + 80px) 64px 100px;
+  width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(41,171,226,0.15);border:1px solid rgba(41,171,226,0.3);
+  padding:7px 16px;margin-bottom:32px;
+  font-family:var(--font-display);font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--sky-light);
+  opacity:0;animation:fadeUp 0.7s ease 0.2s forwards;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sky-light);}
+.hero-headline{
+  font-family:var(--font-display);font-size:clamp(2.4rem,6.5vw,5.8rem);
+  font-weight:800;letter-spacing:0.01em;text-transform:uppercase;
+  line-height:0.98;color:var(--white);margin-bottom:30px;
+  max-width:750px;
+  opacity:0;animation:fadeUp 0.7s ease 0.4s forwards;
+}
+.hero-headline span{
+  color:transparent;-webkit-text-stroke:2px var(--sky);
+  display:block;
+}
+.hero-sub{
+  font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.65);
+  max-width:480px;line-height:1.78;margin-bottom:44px;
+  opacity:0;animation:fadeUp 0.7s ease 0.6s forwards;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp 0.7s ease 0.8s forwards;}
+.hero-stats{
+  display:flex;gap:0;margin-top:70px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:40px;
+  opacity:0;animation:fadeUp 0.7s ease 1s forwards;
+}
+.hero-stat{
+  flex:1;padding-right:32px;border-right:1px solid rgba(255,255,255,0.1);margin-right:32px;
+}
+.hero-stat:last-child{border:none;margin:0;}
+.hero-stat-num{font-family:var(--font-display);font-size:2.1rem;font-weight:800;color:var(--sky);line-height:1;}
+.hero-stat-label{font-size:0.78rem;color:rgba(255,255,255,0.45);letter-spacing:0.1em;text-transform:uppercase;font-family:var(--font-display);margin-top:4px;}
+.hero-scroll{
+  position:absolute;bottom:36px;right:64px;
+  writing-mode:vertical-rl;
+  font-family:var(--font-display);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);display:flex;align-items:center;gap:12px;
+  opacity:0;animation:fadeIn 1s ease 1.3s forwards;
+}
+.hero-scroll::after{content:'';width:1px;height:44px;background:linear-gradient(to bottom,var(--sky),transparent);}
+
+/* ── SERVICES STRIP ── */
+.services-strip{background:var(--sky);padding:0;}
+.services-strip-inner{
+  max-width:var(--max-w);margin:0 auto;padding:0 64px;
+  display:flex;gap:0;
+}
+.strip-item{
+  flex:1;padding:28px 0;border-right:1px solid rgba(255,255,255,0.25);
+  display:flex;align-items:center;gap:12px;padding-left:0;padding-right:24px;margin-right:24px;
+}
+.strip-item:last-child{border:none;margin:0;}
+.strip-item svg{flex-shrink:0;color:rgba(255,255,255,0.8);}
+.strip-item-text{font-family:var(--font-display);font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);}
+
+/* ── ABOUT HOME ── */
+.about-home{background:var(--grey-1);border-top:4px solid var(--sky-pale);}
+.about-home-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-home .section-title{font-size:clamp(1.7rem,2.6vw,2.4rem);}
+.about-home-text p{font-size:0.9rem;color:var(--text-2);line-height:1.82;margin-bottom:18px;}
+.about-visual{
+  background:var(--navy);
+  padding:52px;
+  position:relative;overflow:hidden;
+}
+.about-visual::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--sky),var(--sky-light),var(--sky));
+}
+.stat-blocks{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(41,171,226,0.15);}
+.stat-block{background:var(--navy-2);padding:28px 24px;text-align:center;}
+.stat-block-num{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--sky);line-height:1;}
+.stat-block-label{font-family:var(--font-display);font-size:0.62rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:5px;}
+
+/* ── SERVICES CARDS ── */
+.services-bg{background:var(--white);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--grey-2);border:1px solid var(--grey-2);margin-top:52px;}
+.service-card{background:var(--white);padding:44px 36px;transition:all 0.3s;position:relative;overflow:hidden;}
+.service-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:var(--sky);transform:scaleX(0);transition:transform 0.3s;transform-origin:left;
+}
+.service-card:hover{background:var(--sky-ultra);}
+.service-card:hover::after{transform:scaleX(1);}
+.service-icon{
+  width:52px;height:52px;background:var(--sky-pale);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--sky-dark);margin-bottom:22px;border-radius:var(--radius);
+}
+.service-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--navy);margin-bottom:10px;}
+.service-desc{font-size:0.88rem;color:var(--text-2);line-height:1.75;}
+.service-link{font-family:var(--font-display);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--sky);margin-top:18px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer;transition:gap 0.2s;}
+.service-link:hover{gap:10px;}
+
+/* ── BLUE CTA BAND ── */
+.cta-band{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 50%,#0d2645 100%);
+  position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(41,171,226,0.15) 0%,transparent 65%);
+}
+.cta-band-inner{
+  position:relative;z-index:1;
+  max-width:var(--max-w);margin:0 auto;padding:80px 64px;
+  display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;
+}
+.cta-band-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:800;text-transform:uppercase;letter-spacing:0.02em;color:var(--white);line-height:1.05;}
+.cta-band-title span{color:var(--sky-light);}
+.cta-band-sub{font-size:0.9rem;color:rgba(255,255,255,0.55);max-width:380px;line-height:1.7;margin-top:10px;}
+.cta-band-actions{display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0;}
+
+/* ── EDUCATION ── */
+.edu-hero{
+  background:var(--navy);
+  padding:calc(var(--nav-h) + 70px) 64px 60px;
+}
+.edu-hero-inner{max-width:var(--max-w);margin:0 auto;}
+.edu-hero-title{font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);font-weight:800;text-transform:uppercase;line-height:0.95;color:var(--white);margin-bottom:18px;}
+.edu-hero-title span{color:var(--sky);}
+.edu-hero-sub{font-size:0.97rem;color:rgba(255,255,255,0.55);max-width:550px;line-height:1.75;}
+.edu-tabs{
+  background:var(--white);
+  border-bottom:2px solid var(--grey-2);
+  position:sticky;top:var(--nav-h);z-index:100;
+}
+.edu-tabs-inner{max-width:var(--max-w);margin:0 auto;padding:0 64px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.edu-tabs-inner::-webkit-scrollbar{display:none;}
+.edu-tab,.gallery-tab{
+  font-family:var(--font-display);font-size:0.8rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--grey-4);padding:18px 26px;border:none;background:none;cursor:pointer;
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+  transition:all 0.25s;white-space:nowrap;
+}
+.edu-tab:hover,.gallery-tab:hover{color:var(--navy);}
+.edu-tab.active,.gallery-tab.active{color:var(--sky-dark);border-bottom-color:var(--sky);}
+
+/* ── GALLERY ── */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px;}
+.gallery-item{position:relative;overflow:hidden;cursor:pointer;border-radius:var(--radius);aspect-ratio:4/3;background:var(--grey-2);}
+.gallery-img{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.5s ease;}
+.gallery-item:hover .gallery-img{transform:scale(1.08);}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(10,22,40,0.9) 0%, rgba(10,22,40,0.25) 55%, transparent 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:20px;
+}
+.gallery-cat{
+  font-family:var(--font-display);font-size:0.62rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--sky-light);margin-bottom:6px;
+}
+.gallery-title{font-family:var(--font-display);font-size:1.05rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;color:var(--white);line-height:1.2;}
+.gallery-loc{font-size:0.78rem;color:rgba(255,255,255,0.55);margin-top:3px;}
+
+.gallery-lightbox{
+  position:fixed;inset:0;z-index:10000;background:rgba(6,12,22,0.94);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.25s;padding:32px;
+}
+.gallery-lightbox.open{opacity:1;pointer-events:all;}
+.gallery-lightbox-inner{max-width:900px;width:100%;}
+.gallery-lightbox-img{width:100%;max-height:70vh;object-fit:cover;border-radius:var(--radius);}
+.gallery-lightbox-caption{margin-top:18px;text-align:center;}
+.gallery-lightbox-cat{font-family:var(--font-display);font-size:0.68rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--sky);}
+.gallery-lightbox-title{font-family:var(--font-display);font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:var(--white);margin-top:6px;}
+.gallery-lightbox-loc{font-size:0.85rem;color:rgba(255,255,255,0.5);margin-top:4px;}
+.gallery-lightbox-close{position:absolute;top:28px;right:34px;background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;transition:color 0.2s;}
+.gallery-lightbox-close:hover{color:var(--white);}
+.gallery-lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;padding:12px;transition:color 0.2s;}
+.gallery-lightbox-nav:hover{color:var(--sky-light);}
+.gallery-lightbox-prev{left:12px;}
+.gallery-lightbox-next{right:12px;}
+
+/* EDU CONTENT */
+.edu-section{display:none;}
+.edu-section.active{display:block;}
+
+/* Process cards */
+.process-intro{max-width:var(--max-w);margin:0 auto;padding:64px 64px 20px;}
+.process-intro p{font-size:0.97rem;color:var(--text-2);line-height:1.8;max-width:680px;}
+.process-steps{max-width:var(--max-w);margin:0 auto;padding:0 64px 80px;}
+.process-step{
+  display:grid;grid-template-columns:80px 1fr;gap:32px;
+  padding:40px 0;border-bottom:1px solid var(--grey-2);
+  align-items:start;
+}
+.process-step:last-child{border:none;}
+.process-step-num{
+  font-family:var(--font-display);font-size:3.5rem;font-weight:800;
+  color:var(--sky-pale);line-height:1;text-align:center;
+  position:relative;
+}
+.process-step-num::after{
+  content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);
+  width:2px;height:28px;background:var(--grey-2);
+}
+.process-step:last-child .process-step-num::after{display:none;}
+.process-step-content h3{font-family:var(--font-display);font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--navy);margin-bottom:10px;}
+.process-step-content .step-tag{font-family:var(--font-display);font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--sky);margin-bottom:8px;}
+.process-step-content p{font-size:0.9rem;color:var(--text-2);line-height:1.8;margin-bottom:14px;}
+.step-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.step-fact{background:var(--sky-ultra);border:1px solid var(--sky-pale);padding:5px 14px;font-family:var(--font-display);font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--sky-dark);border-radius:var(--radius);}
+
+/* Products grid */
+.products-grid{max-width:var(--max-w);margin:0 auto;padding:48px 64px 80px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.product-card{
+  background:var(--white);border:1px solid var(--grey-2);
+  padding:0;overflow:hidden;
+  transition:box-shadow 0.3s,transform 0.3s;
+  border-radius:var(--radius);
+}
+.product-card:hover{box-shadow:0 12px 40px rgba(41,171,226,0.14);transform:translateY(-3px);}
+.product-card-header{background:var(--navy);padding:32px 28px 24px;position:relative;overflow:hidden;}
+.product-card-header::before{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(41,171,226,0.12);}
+.product-icon{color:var(--sky-light);margin-bottom:12px;}
+.product-name{font-family:var(--font-display);font-size:1.15rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--white);}
+.product-type{font-family:var(--font-display);font-size:0.62rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--sky-light);margin-top:4px;opacity:0.7;}
+.product-card-body{padding:24px 28px;}
+.product-desc{font-size:0.86rem;color:var(--text-2);line-height:1.75;margin-bottom:16px;}
+.product-specs{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.product-specs li{font-size:0.8rem;color:var(--text-2);display:flex;gap:8px;align-items:flex-start;}
+.product-specs li::before{content:'✓';color:var(--sky);font-weight:700;flex-shrink:0;}
+
+/* Glossary */
+.glossary-grid{max-width:var(--max-w);margin:0 auto;padding:48px 64px 80px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.glossary-item{
+  background:var(--grey-1);border:1px solid var(--grey-2);
+  padding:24px 26px;border-radius:var(--radius);
+  border-left:4px solid var(--sky);
+  transition:background 0.2s;
+}
+.glossary-item:hover{background:var(--sky-ultra);}
+.glossary-term{font-family:var(--font-display);font-size:1.05rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--navy);margin-bottom:8px;}
+.glossary-def{font-size:0.85rem;color:var(--text-2);line-height:1.72;}
+
+/* Water Quality */
+.quality-section{max-width:var(--max-w);margin:0 auto;padding:48px 64px 80px;}
+.quality-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:32px;}
+.quality-card{
+  background:var(--white);border:1px solid var(--grey-2);padding:32px;
+  border-radius:var(--radius);position:relative;overflow:hidden;
+}
+.quality-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--sky);}
+.quality-card-title{font-family:var(--font-display);font-size:1.15rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--navy);margin-bottom:10px;}
+.quality-card p{font-size:0.87rem;color:var(--text-2);line-height:1.78;}
+.quality-table{width:100%;border-collapse:collapse;margin-top:36px;}
+.quality-table th{background:var(--navy);color:var(--white);font-family:var(--font-display);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:12px 16px;text-align:left;}
+.quality-table td{padding:11px 16px;font-size:0.84rem;color:var(--text-2);border-bottom:1px solid var(--grey-2);}
+.quality-table tr:hover td{background:var(--sky-ultra);}
+.badge-safe{background:#D1FAE5;color:#065F46;font-family:var(--font-display);font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;}
+.badge-warn{background:#FEF3C7;color:#92400E;font-family:var(--font-display);font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;}
+
+/* ── ABOUT PAGE ── */
+.about-hero-section{
+  background:var(--navy);
+  padding:calc(var(--nav-h) + 80px) 64px 80px;
+}
+.about-hero-inner{max-width:var(--max-w);margin:0 auto;}
+.about-big-title{font-family:var(--font-display);font-size:clamp(3.5rem,7vw,6.5rem);font-weight:800;text-transform:uppercase;line-height:0.95;color:var(--white);}
+.about-big-title span{color:var(--sky);}
+.about-story{background:var(--white);}
+.about-story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.about-story-text h3{font-family:var(--font-display);font-size:1.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--navy);margin-bottom:18px;}
+.about-story-text p{font-size:0.9rem;color:var(--text-2);line-height:1.82;margin-bottom:16px;}
+.certifications{background:var(--grey-1);}
+.certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--grey-2);margin-top:48px;}
+.cert-item{background:var(--white);padding:32px 24px;text-align:center;}
+.cert-icon{font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:var(--sky);margin-bottom:8px;}
+.cert-name{font-family:var(--font-display);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--navy);}
+.cert-body{font-size:0.78rem;color:var(--text-3);margin-top:3px;}
+.values-section{background:var(--white);}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;}
+.value-card{padding:36px 30px;border:2px solid var(--grey-2);transition:all 0.3s;border-radius:var(--radius);}
+.value-card:hover{border-color:var(--sky);box-shadow:0 8px 32px rgba(41,171,226,0.1);}
+.value-card-icon{width:44px;height:44px;background:var(--sky-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--sky-dark);margin-bottom:18px;}
+.value-card-title{font-family:var(--font-display);font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--navy);margin-bottom:10px;}
+.value-card p{font-size:0.86rem;color:var(--text-2);line-height:1.75;}
+
+/* ── SERVICES PAGE ── */
+.services-hero{background:var(--navy);padding:calc(var(--nav-h) + 80px) 64px 80px;}
+.services-hero-inner{max-width:var(--max-w);margin:0 auto;}
+.services-full-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;}
+.services-category-label{font-family:var(--font-display);font-size:0.95rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--sky-dark);margin:56px 0 0;padding-bottom:14px;border-bottom:2px solid var(--sky-pale);}
+.section>.services-category-label:first-of-type{margin-top:48px;}
+.service-full-card{
+  background:var(--white);border:1px solid var(--grey-2);
+  padding:44px 40px;transition:all 0.3s;border-radius:var(--radius);
+}
+.service-full-card:hover{box-shadow:0 10px 36px rgba(41,171,226,0.12);border-color:var(--sky-pale);}
+.service-full-card .service-icon{margin-bottom:24px;}
+.service-full-title{font-family:var(--font-display);font-size:1.4rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--navy);margin-bottom:12px;}
+.service-full-desc{font-size:0.9rem;color:var(--text-2);line-height:1.8;margin-bottom:20px;}
+.service-features{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.service-features li{font-size:0.83rem;color:var(--text-2);display:flex;gap:9px;align-items:flex-start;}
+.service-features li::before{content:'→';color:var(--sky);font-weight:600;flex-shrink:0;}
+
+/* ── CONTACT ── */
+.contact-hero{background:var(--navy);padding:calc(var(--nav-h) + 80px) 64px 80px;}
+.contact-hero-inner{max-width:var(--max-w);margin:0 auto;}
+.contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;}
+.contact-details{margin-top:44px;}
+.contact-detail-block{display:flex;gap:16px;margin-bottom:32px;}
+.contact-detail-block svg{color:var(--sky);flex-shrink:0;margin-top:2px;}
+.contact-detail-block strong{font-family:var(--font-display);font-size:0.68rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--grey-4);display:block;margin-bottom:3px;}
+.contact-detail-block span{font-size:0.9rem;color:var(--text-2);}
+.contact-map{background:var(--sky-pale);height:220px;display:flex;align-items:center;justify-content:center;border:1px solid var(--grey-2);border-radius:var(--radius);margin-top:28px;}
+.contact-map-text{font-family:var(--font-display);font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-4);}
+.contact-form-card{background:var(--white);border:2px solid var(--grey-2);padding:52px 48px;border-radius:var(--radius);}
+.contact-form-title{font-family:var(--font-display);font-size:1.8rem;font-weight:800;text-transform:uppercase;letter-spacing:0.03em;color:var(--navy);margin-bottom:4px;}
+.contact-form-sub{font-size:0.82rem;color:var(--grey-4);margin-bottom:32px;}
+.form-group{margin-bottom:18px;}
+.form-label{font-family:var(--font-display);font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey-5);display:block;margin-bottom:7px;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--grey-1);border:2px solid var(--grey-2);color:var(--text);font-family:var(--font-body);font-size:0.9rem;padding:12px 15px;outline:none;transition:border-color 0.25s;border-radius:var(--radius);-webkit-appearance:none;appearance:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--sky);background:var(--white);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--grey-3);}
+.form-textarea{resize:vertical;min-height:120px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-success{text-align:center;padding:32px 0;display:none;}
+.form-success-title{font-family:var(--font-display);font-size:1.8rem;font-weight:800;text-transform:uppercase;color:var(--sky-dark);margin-bottom:8px;}
+.form-success-msg{font-size:0.9rem;color:var(--text-2);line-height:1.7;}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:72px 64px 0;}
+.footer-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:56px;padding-bottom:56px;}
+.footer-inner.cols-5{grid-template-columns:2fr 1fr 1fr 1fr 1fr;}
+.footer-brand .nav-logo-main{font-size:1.6rem;color:var(--white);}
+.footer-brand .nav-logo-main span{color:var(--sky);}
+.footer-tagline{font-size:0.85rem;color:rgba(255,255,255,0.4);line-height:1.72;max-width:270px;margin-top:10px;}
+.footer-col-title{font-family:var(--font-display);font-size:0.65rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--sky);margin-bottom:18px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links li{font-size:0.84rem;color:rgba(255,255,255,0.45);line-height:1.55;}
+.footer-links a{font-size:0.84rem;color:rgba(255,255,255,0.45);text-decoration:none;cursor:pointer;transition:color 0.2s;}
+.footer-links a:hover{color:var(--sky-light);}
+.footer-bottom{max-width:var(--max-w);margin:0 auto;padding:22px 0;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.25);}
+.footer-accred{font-size:0.73rem;color:rgba(255,255,255,0.25);font-style:italic;}
+
+/* ── NOTIFICATION ── */
+.notification{position:fixed;bottom:24px;right:24px;background:var(--navy);border:2px solid var(--sky);padding:12px 20px;font-family:var(--font-display);font-size:0.75rem;font-weight:600;letter-spacing:0.07em;color:var(--sky-light);z-index:9998;opacity:0;transform:translateY(6px);transition:all 0.3s;pointer-events:none;border-radius:var(--radius);}
+.notification.show{opacity:1;transform:translateY(0);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  nav{padding:0 32px;}
+  .section,.hero-content,.services-strip-inner,.edu-hero,.cta-band-inner,
+  .process-intro,.process-steps,.products-grid,.glossary-grid,.quality-section,
+  .about-hero-section,.about-hero-inner,.services-hero,.contact-hero-inner,footer{padding-left:32px;padding-right:32px;}
+  .about-home-grid,.about-story-grid,.steps-grid,.services-full-grid,.contact-layout{grid-template-columns:1fr;gap:40px;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .products-grid{grid-template-columns:1fr 1fr;}
+  .certs-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .footer-inner,.footer-inner.cols-5{grid-template-columns:1fr 1fr;gap:36px;}
+  .hero-scroll{display:none;}
+  .hero-content{padding:calc(var(--nav-h) + 50px) 32px 80px;}
+  .edu-tabs-inner{padding:0 32px;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .menu-toggle{display:flex;}
+  nav{padding:0 20px;}
+  .hero-content{padding:calc(var(--nav-h) + 30px) 20px 60px;}
+  .section,.hero-content,.services-strip-inner,.edu-hero,.cta-band-inner,
+  .process-intro,.process-steps,.products-grid,.glossary-grid,.quality-section,
+  .about-hero-section,.services-hero,.contact-hero,.contact-layout,footer{padding-left:20px;padding-right:20px;}
+  .services-grid{grid-template-columns:1fr;}
+  .products-grid{grid-template-columns:1fr;}
+  .glossary-grid{grid-template-columns:1fr;}
+  .quality-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .values-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-stats{flex-direction:column;gap:20px;}
+  .hero-stat{border:none;padding:0;}
+  .cta-band-inner{flex-direction:column;}
+  .services-strip-inner{flex-direction:column;gap:12px;}
+  .strip-item{border:none;margin:0;padding:10px 0;}
+  .footer-inner,.footer-inner.cols-5{grid-template-columns:1fr;gap:28px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .certs-grid{grid-template-columns:1fr 1fr;}
+  .edu-hero{padding:calc(var(--nav-h) + 40px) 20px 40px;}
+  .edu-tabs-inner{padding:0 20px;}
+  .contact-form-card{padding:28px 20px;}
+  .process-step{grid-template-columns:48px 1fr;gap:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="navigate('home')">
+    <span class="nav-logo-main">Aval<span>anche</span></span>
+    <span class="nav-logo-sub">Engineering</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')" data-page="home" class="active">Home</a></li>
+    <li><a onclick="navigate('services')" data-page="services">Services</a></li>
+    <li><a onclick="navigate('gallery')" data-page="gallery">Gallery</a></li>
+    <li><a onclick="navigate('education')" data-page="education">Education</a></li>
+    <li><a onclick="navigate('about')" data-page="about">About</a></li>
+    <li><a onclick="navigate('contact')" data-page="contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="navigate('contact')">Get a Quote</button>
+  <button class="menu-toggle" id="menuToggle" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a onclick="navigate('home');closeMobileNav()">Home</a>
+  <a onclick="navigate('services');closeMobileNav()">Services</a>
+  <a onclick="navigate('gallery');closeMobileNav()">Gallery</a>
+  <a onclick="navigate('education');closeMobileNav()">Education</a>
+  <a onclick="navigate('about');closeMobileNav()">About</a>
+  <a onclick="navigate('contact');closeMobileNav()">Contact</a>
+</div>
+
+<div class="notification" id="notification"></div>
+
+<div class="gallery-lightbox" id="galleryLightbox">
+  <button class="gallery-lightbox-close" onclick="closeLightbox()"><svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+  <button class="gallery-lightbox-nav gallery-lightbox-prev" onclick="navLightbox(-1)"><svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg></button>
+  <button class="gallery-lightbox-nav gallery-lightbox-next" onclick="navLightbox(1)"><svg width="30" height="30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+  <div class="gallery-lightbox-inner">
+    <img class="gallery-lightbox-img" id="galleryLightboxImg" src="" alt="">
+    <div class="gallery-lightbox-caption">
+      <div class="gallery-lightbox-cat" id="galleryLightboxCat"></div>
+      <div class="gallery-lightbox-title" id="galleryLightboxTitle"></div>
+      <div class="gallery-lightbox-loc" id="galleryLightboxLoc"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════
+     HOME
+══════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-photo"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-headline">
+        Water &<br>
+        <span>Facility Management.</span>
+      </h1>
+      <p class="hero-sub">Avalanche Engineering designs and delivers comprehensive water & Facility Management solutions, from municipal systems to industrial processes and residential applications.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="navigate('services')">Our Services</button>
+        <button class="btn-outline" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.3);" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'" onclick="navigate('education')">Learn Water Treatment</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Projects Delivered</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">25</div><div class="hero-stat-label">Years Experience</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">99.8%</div><div class="hero-stat-label">Compliance Rate</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">24/7</div><div class="hero-stat-label">System Support</div></div>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll to discover</div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="services-strip">
+    <div class="services-strip-inner">
+      <div class="strip-item"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span class="strip-item-text">Sewage & Effluent Treatment</span></div>
+      <div class="strip-item"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg><span class="strip-item-text">Industrial Wastewater</span></div>
+      <div class="strip-item"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-width="2" stroke-linecap="round"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg><span class="strip-item-text">Cleaning & Janitorial</span></div>
+      <div class="strip-item"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg><span class="strip-item-text">Filtration & Softening</span></div>
+      <div class="strip-item"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg><span class="strip-item-text">Reverse Osmosis</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT HOME -->
+  <section class="about-home">
+    <div class="section about-home-grid">
+      <div class="about-home-text">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">Engineered water. Managed facilities.<br><span>Built by the same team, since 2001.</span></h2>
+        <p style="font-size:0.9rem;color:var(--text-2);line-height:1.82;margin-bottom:18px;">Avalanche Engineering Services Limited is a Nigerian water treatment, mechanical and electrical, and facility management company operating from Victoria Island, Lagos. The business was established in 2001 as Avalanche Koncept, delivering engineered water treatment solutions to homes, hotels, schools, offices, and industrial facilities across Nigeria — a market in which reliably potable water, as defined by World Health Organization guidelines, remains difficult to source.</p>
+        <p style="font-size:0.9rem;color:var(--text-2);line-height:1.82;margin-bottom:30px;">In 2023, the business was formally incorporated as Avalanche Engineering Services Limited, taking over the operations of Avalanche Koncept without dilution of ownership. Now in our 25th year of continuous operation, we design, supply, install, commission, maintain, and operate water treatment and facility systems for residential estates, educational institutions, food and beverage manufacturers, hotels, and commercial properties across Nigeria.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="navigate('about')">About Us</button>
+          <button class="btn-outline" onclick="navigate('education')">Learn More</button>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="stat-blocks">
+          <div class="stat-block"><div class="stat-block-num">500+</div><div class="stat-block-label">Projects</div></div>
+          <div class="stat-block"><div class="stat-block-num">25</div><div class="stat-block-label">Years</div></div>
+          <div class="stat-block"><div class="stat-block-num">42</div><div class="stat-block-label">Engineers</div></div>
+          <div class="stat-block"><div class="stat-block-num">99.8%</div><div class="stat-block-label">Compliance</div></div>
+        </div>
+        <div style="margin-top:28px;padding:20px;background:rgba(41,171,226,0.08);border:1px solid rgba(41,171,226,0.2);">
+          <div style="font-family:var(--font-display);font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--sky-light);margin-bottom:6px;">Our Promise</div>
+          <div style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--white);line-height:1.4;">"Clean water and reliable facilities aren't luxuries — they're engineering commitments."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services-bg">
+    <div class="section">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Comprehensive<br><span>Water & Facility Solutions</span></h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+          <div class="service-title">Municipal Water Treatment</div>
+          <p class="service-desc">Full-scale municipal water treatment plant design, construction, and commissioning. Meeting WHO and national standards.</p>
+          <span class="service-link" onclick="navigate('services')">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div>
+          <div class="service-title">Industrial Wastewater</div>
+          <p class="service-desc">Custom wastewater treatment systems for manufacturing, food processing, and chemical industries. Effluent compliance guaranteed.</p>
+          <span class="service-link" onclick="navigate('services')">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
+          <div class="service-title">Residential Water Systems</div>
+          <p class="service-desc">Point-of-use and whole-home filtration, softening, and purification systems. Safe, clean drinking water for every household.</p>
+          <span class="service-link" onclick="navigate('services')">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div class="service-title">Total Facility Management</div>
+          <p class="service-desc">Integrated management of hard and soft facility services under a single contract, one management team, and one performance framework.</p>
+          <span class="service-link" onclick="navigate('services')">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
+          <div class="service-title">Estate & Residential FM</div>
+          <p class="service-desc">Common area maintenance, service charge coordination, and community operations for gated estates and residential developments.</p>
+          <span class="service-link" onclick="navigate('services')">Learn more →</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3" stroke-width="2"/></svg></div>
+          <div class="service-title">Maintenance & Support</div>
+          <p class="service-desc">Preventive maintenance programs, emergency repair, water quality testing, and 24/7 system monitoring for all installed systems.</p>
+          <span class="service-link" onclick="navigate('services')">Learn more →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDU TEASER -->
+  <div class="cta-band">
+    <div class="cta-band-inner">
+      <div>
+        <div class="section-label" style="margin-bottom:14px;">Education Hub</div>
+        <div class="cta-band-title">Understand<br><span>Your Water.</span></div>
+        <p class="cta-band-sub">Our free education centre explains water treatment processes, facility management practice, product options, and quality standards — so you can make informed decisions.</p>
+      </div>
+      <div class="cta-band-actions">
+        <button class="btn-white" onclick="navigate('education')">Explore the Hub</button>
+        <button class="btn-outline" style="color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.25);" onclick="navigate('contact')">Talk to an Engineer</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner cols-5">
+      <div class="footer-brand"><div class="nav-logo-main">Aval<span>anche</span> <span style="color:rgba(255,255,255,0.4);font-weight:300;">Engineering</span></div><p class="footer-tagline">Delivering clean water engineering solutions across municipal, industrial, and residential sectors.</p></div>
+      <div><div class="footer-col-title">Water Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Municipal</a></li><li><a onclick="navigate('services')">Industrial</a></li><li><a onclick="navigate('services')">Residential</a></li><li><a onclick="navigate('services')">Maintenance</a></li></ul></div>
+      <div><div class="footer-col-title">Facility Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Total FM</a></li><li><a onclick="navigate('services')">Estate FM</a></li><li><a onclick="navigate('services')">M&E Operations</a></li></ul></div>
+      <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a onclick="navigate('about')">About Us</a></li><li><a onclick="navigate('education')">Education Hub</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Get in Touch</div><ul class="footer-links"><li>12, Landbridge Avenue, Oniru Estates, Victoria Island, Lagos, Nigeria</li><li><a href="tel:+2342012954757">+234 201 295 4757</a></li><li><a href="mailto:info@avalanche-engs.com">info@avalanche-engs.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 Avalanche Engineering. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════
+     SERVICES
+══════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="services-hero">
+    <div class="services-hero-inner">
+      <div class="section-label" style="color:var(--sky-light);">What We Offer</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);font-weight:800;text-transform:uppercase;line-height:0.95;color:var(--white);margin-bottom:16px;">Engineered water.<br><span style="color:var(--sky);">Managed facilities.</span></h1>
+      <p style="font-size:0.97rem;color:rgba(255,255,255,0.55);max-width:560px;line-height:1.75;margin-bottom:32px;">From design and commissioning to ongoing operations — we deliver end-to-end water treatment and integrated facility management for institutional, industrial, and residential clients across Nigeria.</p>
+      <button class="btn-primary" onclick="document.getElementById('all-services').scrollIntoView({behavior:'smooth'})">All Services</button>
+    </div>
+  </div>
+
+  <div class="section" id="all-services">
+    <div class="section-label">All Services</div>
+    <h2 class="section-title">Full-Spectrum Water<br><span>& Facility Engineering</span></h2>
+    <p style="font-size:0.95rem;color:var(--text-2);max-width:720px;line-height:1.8;margin-top:16px;">Our services span two integrated disciplines: engineered water systems and structured facility management. Clients can engage us for a single service line, a combined project scope, or a total facility management contract under one accountable team.</p>
+
+    <div class="services-category-label">Water Treatment Services</div>
+    <div class="services-full-grid">
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+        <div class="service-full-title">Municipal Water Treatment</div>
+        <p class="service-full-desc">Complete design-build-operate solutions for municipal water treatment plants. We handle intake, pre-treatment, coagulation, sedimentation, filtration, disinfection, and distribution — from concept to commissioning.</p>
+        <ul class="service-features"><li>Greenfield and upgrade projects</li><li>Capacity from 500 m³/day to 100,000+ m³/day</li><li>SCADA and remote monitoring integration</li><li>Compliance with WHO, SON, and NESREA standards</li><li>Staff training and full handover programmes</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div>
+        <div class="service-full-title">Industrial Wastewater Treatment</div>
+        <p class="service-full-desc">Custom-engineered wastewater systems designed for specific industrial processes. We assess effluent characteristics and design compliant treatment trains that meet discharge permit requirements — from food and beverage to pharmaceutical to heavy manufacturing.</p>
+        <ul class="service-features"><li>Food, beverage, and pharmaceutical process water</li><li>Biological, chemical, and physical treatment stages</li><li>Zero Liquid Discharge (ZLD) systems</li><li>Effluent monitoring and NESREA-compliant reporting</li><li>Sludge dewatering and management</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0C19 10.5 12 2 12 2z"/></svg></div>
+        <div class="service-full-title">Borehole & Groundwater Systems</div>
+        <p class="service-full-desc">Geophysical survey, borehole drilling, casing, development, and long-term maintenance. Every borehole we deliver is designed against the specific hydrogeology of the site — not to a standard template.</p>
+        <ul class="service-features"><li>Geophysical survey and yield testing</li><li>Borehole drilling and casing to formation</li><li>Pump selection sized to demand profile</li><li>Yield decline monitoring</li><li>Long-term maintenance contracts</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+        <div class="service-full-title">Filtration & Softening Systems</div>
+        <p class="service-full-desc">Sand filtration, multimedia filtration, activated carbon, and ion exchange systems for removing suspended solids, hardness, taste, odour, iron, manganese, and other contaminants from water supplies.</p>
+        <ul class="service-features"><li>Rapid sand and slow sand filters</li><li>Multimedia and activated carbon filters</li><li>Ion exchange water softeners</li><li>Iron and manganese removal systems</li><li>Automatic backwash and regeneration</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-width="1.8"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+        <div class="service-full-title">Disinfection Systems</div>
+        <p class="service-full-desc">Pathogen elimination using UV irradiation, ozone generation, and chemical dosing — achieving WHO microbiological standards with minimal disinfection by-products.</p>
+        <ul class="service-features"><li>UV disinfection reactors (low and medium pressure)</li><li>Ozone generation and contact systems</li><li>Chlorine and chloramine dosing</li><li>Chlorine dioxide generation</li><li>Residual monitoring and control</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+        <div class="service-full-title">Reverse Osmosis Systems</div>
+        <p class="service-full-desc">High-rejection RO membrane systems for producing ultra-pure water. Suitable for drinking water, pharmaceutical manufacturing, boiler feedwater, electronics fabrication, and residential applications.</p>
+        <ul class="service-features"><li>Single and double-pass RO configurations</li><li>Residential (50–200 LPD) to industrial (10,000+ m³/day)</li><li>Full pre-treatment design included</li><li>Energy recovery devices for large systems</li><li>CIP (Clean-In-Place) systems and remote monitoring</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div>
+        <div class="service-full-title">Swimming Pool Systems</div>
+        <p class="service-full-desc">Design, construction, and treatment system installation for domestic, hotel, school, and public swimming pools — with ongoing water quality management.</p>
+        <ul class="service-features"><li>Pool structural design and construction</li><li>Filtration and disinfection system selection</li><li>Chemical dosing and automation</li><li>Ongoing water quality management</li><li>Renovation and system upgrade</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h5M4.05 13a9 9 0 1015.5-6.36L15 9M20 20v-5h-5M19.95 11a9 9 0 01-15.5 6.36L9 15"/></svg></div>
+        <div class="service-full-title">Sewage & Effluent Treatment</div>
+        <p class="service-full-desc">Design and operation of sewage treatment plants and effluent management systems for estates, institutions, and industrial clients — with recycling where feasible.</p>
+        <ul class="service-features"><li>Sewage treatment plant design and construction</li><li>Ongoing plant operation and management</li><li>Effluent recycling for irrigation</li><li>Sludge management and disposal</li><li>Regulatory compliance reporting</li></ul>
+      </div>
+    </div>
+
+    <div class="services-category-label">Facility Management Services</div>
+    <div class="services-full-grid">
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="service-full-title">Total Facility Management (TFM)</div>
+        <p class="service-full-desc">Integrated management of hard and soft facility services under a single contract, single management team, and single performance framework. One accountable interface for the client — from water systems to horticulture to security coordination.</p>
+        <ul class="service-features"><li>Full hard and soft services under one SLA</li><li>Dedicated on-site management team</li><li>Monthly performance reporting and quarterly reviews</li><li>Documented KPIs, SLAs, and HSE compliance</li><li>Suitable for estates, institutions, and large commercial facilities</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
+        <div class="service-full-title">Estate & Residential Facility Management</div>
+        <p class="service-full-desc">Full-scope management of residential estate common areas, resident services, service charge coordination, and community operations — for gated estates, residential communities, and mixed-use developments.</p>
+        <ul class="service-features"><li>Common area maintenance and cleaning</li><li>Service charge coordination and reporting</li><li>Resident enquiries and support</li><li>Access control and security supervision</li><li>Estate rule enforcement and community operations</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 3L4 14h6l-1 7 9-11h-6l1-7z"/></svg></div>
+        <div class="service-full-title">Mechanical & Electrical Operations</div>
+        <p class="service-full-desc">Ongoing operation and maintenance of electrical distribution, generator systems, pumps, HVAC, and mechanical plant across facility sites. Includes fault diagnosis, preventive servicing, and coordination of specialist contractors.</p>
+        <ul class="service-features"><li>Generator servicing and fuel management</li><li>Electrical panel inspection, testing, and thermographic surveys</li><li>HVAC preventive maintenance</li><li>Pump and motor performance monitoring</li><li>Control panel design and fabrication</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg></div>
+        <div class="service-full-title">Fire Safety Systems</div>
+        <p class="service-full-desc">Design, installation, inspection, testing, and maintenance of firefighting equipment, hydrant systems, alarm networks, and extinguishers to NFPA 24 and national standards.</p>
+        <ul class="service-features"><li>Fire hydrant system design and installation</li><li>Extinguisher servicing and refill cycles</li><li>Fire alarm and detection system testing</li><li>Emergency drill coordination</li><li>Compliance documentation for insurers and regulators</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 13l.75 2.25L22 16l-2.25.75L19 19l-.75-2.25L16 16l2.25-.75L19 13z"/></svg></div>
+        <div class="service-full-title">Cleaning & Janitorial Services</div>
+        <p class="service-full-desc">Daily cleaning of interior and exterior facility surfaces to defined hygiene standards, with rotation schedules for periodic deep-cleaning tasks and specialised cleaning for hygiene-critical environments.</p>
+        <ul class="service-features"><li>Daily and periodic cleaning cycles</li><li>Consumables supply and inventory management</li><li>Hygiene audits and compliance reporting</li><li>Post-event and specialist deep-cleaning</li><li>Sanitary and washroom management</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17 1.05.3 1.75.3C15 20 22 15 22 2c-1.5 2.5-9.5 3.5-13 6z"/></svg></div>
+        <div class="service-full-title">Horticulture & Landscape Management</div>
+        <p class="service-full-desc">Design, planting, and ongoing management of gardens, lawns, and landscaped areas — from single-property grounds to full estate landscapes. Includes irrigation, pest management, tree care, and seasonal rotations.</p>
+        <ul class="service-features"><li>Landscape design and planting</li><li>Irrigation system operation and maintenance</li><li>Lawn care and hedge management</li><li>Seasonal planting and rotation</li><li>Tree care and arboriculture</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16l-1.58 14.22A2 2 0 0116.432 22H7.568a2 2 0 01-1.988-1.78L4 6zM8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M9 11v6M15 11v6M2 6h20"/></svg></div>
+        <div class="service-full-title">Waste Management</div>
+        <p class="service-full-desc">Collection, segregation, and disposal of general and hazardous waste in line with NESREA regulations — including recycling coordination and documented chain-of-custody for regulated waste streams.</p>
+        <ul class="service-features"><li>Waste segregation at source</li><li>Disposal contractor coordination</li><li>Hazardous waste chain-of-custody</li><li>Recycling programme design and management</li><li>Compliance documentation</li></ul>
+      </div>
+    </div>
+
+    <div class="services-category-label">Cross-Discipline Support</div>
+    <div class="services-full-grid">
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3" stroke-width="1.8"/></svg></div>
+        <div class="service-full-title">Maintenance & Long-Term Service Contracts</div>
+        <p class="service-full-desc">Planned preventive maintenance, emergency response, water quality testing, spare parts supply, and operator training across every system we install. Continues after commissioning through the full asset lifecycle.</p>
+        <ul class="service-features"><li>Annual and semi-annual service contracts</li><li>24/7 emergency response</li><li>Water quality laboratory testing</li><li>System performance audits</li><li>Operator certification training</li></ul>
+      </div>
+      <div class="service-full-card">
+        <div class="service-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 8l2 2 4-4"/></svg></div>
+        <div class="service-full-title">Engineering Consultancy</div>
+        <p class="service-full-desc">Independent technical assessment, system design review, and vendor evaluation for clients scoping new water treatment or facility management projects — including second-opinion reviews on quotes from other providers.</p>
+        <ul class="service-features"><li>Source water assessment and analysis</li><li>System design and specification review</li><li>Vendor and contractor evaluation</li><li>Capital planning and lifecycle costing</li><li>Regulatory compliance advice</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="cta-band-inner">
+      <div><div class="cta-band-title">Ready to start<br><span>your project?</span></div><p class="cta-band-sub">Our engineers are available to discuss your water treatment or facility management needs and provide a detailed proposal.</p></div>
+      <div class="cta-band-actions"><button class="btn-white" onclick="navigate('contact')">Request a Quote</button></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner cols-5">
+      <div class="footer-brand"><div class="nav-logo-main">Aval<span>anche</span> <span style="color:rgba(255,255,255,0.4);font-weight:300;">Engineering</span></div><p class="footer-tagline">Delivering clean water engineering solutions across municipal, industrial, and residential sectors.</p></div>
+      <div><div class="footer-col-title">Water Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Municipal</a></li><li><a onclick="navigate('services')">Industrial</a></li><li><a onclick="navigate('services')">Residential</a></li><li><a onclick="navigate('services')">Maintenance</a></li></ul></div>
+      <div><div class="footer-col-title">Facility Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Total FM</a></li><li><a onclick="navigate('services')">Estate FM</a></li><li><a onclick="navigate('services')">M&E Operations</a></li></ul></div>
+      <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a onclick="navigate('about')">About Us</a></li><li><a onclick="navigate('education')">Education Hub</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Get in Touch</div><ul class="footer-links"><li>12, Landbridge Avenue, Oniru Estates, Victoria Island, Lagos, Nigeria</li><li><a href="tel:+2342012954757">+234 201 295 4757</a></li><li><a href="mailto:info@avalanche-engs.com">info@avalanche-engs.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 Avalanche Engineering. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════
+     GALLERY
+══════════════════════════════ -->
+<div class="page" id="page-gallery">
+  <div class="services-hero">
+    <div class="services-hero-inner">
+      <div class="section-label" style="color:var(--sky-light);">Our Work</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);font-weight:800;text-transform:uppercase;line-height:0.95;color:var(--white);margin-bottom:16px;">Project<br><span style="color:var(--sky);">Gallery</span></h1>
+      <p style="font-size:0.97rem;color:rgba(255,255,255,0.55);max-width:540px;line-height:1.75;">A look at municipal, industrial, and residential water treatment systems we've designed, built, and commissioned across Nigeria.</p>
+    </div>
+  </div>
+
+  <div class="edu-tabs">
+    <div class="edu-tabs-inner">
+      <button class="gallery-tab active" onclick="filterGallery('all',this)">All Projects</button>
+      <button class="gallery-tab" onclick="filterGallery('municipal',this)">Municipal</button>
+      <button class="gallery-tab" onclick="filterGallery('school',this)">School</button>
+      <button class="gallery-tab" onclick="filterGallery('residential',this)">Residential</button>
+      <button class="gallery-tab" onclick="filterGallery('equipment',this)">Equipment</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-cat="municipal" onclick="openLightbox(0)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/f_auto,q_auto/v1783742766/IMG_8950_2_z5doxp.heic')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">Municipal</span><div class="gallery-title">Lekki Regional Treatment Plant</div><div class="gallery-loc">Lagos, Nigeria</div></div>
+      </div>
+      <div class="gallery-item" data-cat="municipal" onclick="openLightbox(1)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/f_auto,q_auto/v1783742773/IMG_1661_2_ifq4wa.heic')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">Municipal</span><div class="gallery-title">Swimming Pool Services</div><div class="gallery-loc">Lagos, Nigeria</div></div>
+      </div>
+      <div class="gallery-item" data-cat="industrial" onclick="openLightbox(2)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/f_auto,q_auto/v1783742775/IMG_8953_afveg2.heic')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">School</span><div class="gallery-title">M&E Services</div><div class="gallery-loc">Watert Treatment plant, Island</div></div>
+      </div>
+      <div class="gallery-item" data-cat="equipment" onclick="openLightbox(3)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/v1783742805/7769e202-7067-46d9-80c0-24edf4ee0f68_y9k80p.jpg')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">Facility Mgmt</span><div class="gallery-title">Gardening Services</div><div class="gallery-loc">Abeokuta, Nigeria</div></div>
+      </div>
+      <div class="gallery-item" data-cat="residential" onclick="openLightbox(4)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/v1783742767/IMG_8955_iw8lsv.jpg')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">School</span><div class="gallery-title">Pumping Systems</div><div class="gallery-loc">Ajah, Lagos</div></div>
+      </div>
+      <div class="gallery-item" data-cat="industrial" onclick="openLightbox(5)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/v1783742764/IMG_8952_vqrve3.heic')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">School</span><div class="gallery-title">OverHead Tank Installation</div><div class="gallery-loc">Lekki, Lagos</div></div>
+      </div>
+      <div class="gallery-item" data-cat="equipment" onclick="openLightbox(6)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/v1783742770/IMG_8945_2_mntk1l.heic')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">Equipment</span><div class="gallery-title">Filtration Systems</div><div class="gallery-loc">Lagos, Nigeria</div></div>
+      </div>
+      <div class="gallery-item" data-cat="residential" onclick="openLightbox(7)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/v1783742809/IMG_0879_r5orep.jpg')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">Residential</span><div class="gallery-title">Estate Management</div><div class="gallery-loc">Ikeja, Lagos</div></div>
+      </div>
+      <div class="gallery-item" data-cat="municipal" onclick="openLightbox(8)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/v1783742774/IMG_1656_3_sa3zy1.heic')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">Municipal</span><div class="gallery-title">Swimming Pool  Services</div><div class="gallery-loc">Lagos, Nigeria</div></div>
+      </div>
+      <div class="gallery-item" data-cat="residential" onclick="openLightbox(8)">
+        <div class="gallery-img" style="background-image:url('https://res.cloudinary.com/df5uashml/image/upload/v1793652756/IMG_1586_u4jinw.jpg')"></div>
+        <div class="gallery-overlay"><span class="gallery-cat">Facility Mgmt</span><div class="gallery-title">Transformer Maintenance  Services</div><div class="gallery-loc">Lagos, Nigeria</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="cta-band-inner">
+      <div><div class="cta-band-title">Have a project<br><span>worth showcasing?</span></div><p class="cta-band-sub">Let's discuss your water treatment needs — from design through commissioning.</p></div>
+      <div class="cta-band-actions"><button class="btn-white" onclick="navigate('contact')">Request a Quote</button></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner cols-5">
+      <div class="footer-brand"><div class="nav-logo-main">Aval<span>anche</span> <span style="color:rgba(255,255,255,0.4);font-weight:300;">Engineering</span></div><p class="footer-tagline">Delivering clean water engineering solutions across municipal, industrial, and residential sectors.</p></div>
+      <div><div class="footer-col-title">Water Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Municipal</a></li><li><a onclick="navigate('services')">Industrial</a></li><li><a onclick="navigate('services')">Residential</a></li><li><a onclick="navigate('services')">Maintenance</a></li></ul></div>
+      <div><div class="footer-col-title">Facility Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Total FM</a></li><li><a onclick="navigate('services')">Estate FM</a></li><li><a onclick="navigate('services')">M&E Operations</a></li></ul></div>
+      <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a onclick="navigate('about')">About Us</a></li><li><a onclick="navigate('education')">Education Hub</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Get in Touch</div><ul class="footer-links"><li>12, Landbridge Avenue, Oniru Estates, Victoria Island, Lagos, Nigeria</li><li><a href="tel:+2342012954757">+234 201 295 4757</a></li><li><a href="mailto:info@avalanche-engs.com">info@avalanche-engs.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 Avalanche Engineering. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════
+     EDUCATION
+══════════════════════════════ -->
+<div class="page" id="page-education">
+  <div class="edu-hero">
+    <div class="edu-hero-inner">
+      <div class="section-label" style="color:var(--sky-light);">Free Resource</div>
+      <h1 class="edu-hero-title">Water & Facility<br><span>Education Hub</span></h1>
+      <p class="edu-hero-sub">Everything you need to understand how water is treated, how facilities are managed, what products are used, and what quality standards mean — explained clearly by our engineers.</p>
+    </div>
+  </div>
+
+  <div class="edu-tabs">
+    <div class="edu-tabs-inner">
+      <button class="edu-tab active" onclick="switchEduTab('processes',this)">Treatment Processes</button>
+      <button class="edu-tab" onclick="switchEduTab('facility',this)">Facility Management</button>
+      <button class="edu-tab" onclick="switchEduTab('products',this)">Our Products</button>
+      <button class="edu-tab" onclick="switchEduTab('quality',this)">Water Quality</button>
+      <button class="edu-tab" onclick="switchEduTab('glossary',this)">Glossary</button>
+    </div>
+  </div>
+
+  <!-- TAB: PROCESSES -->
+  <div class="edu-section active" id="edu-processes">
+    <div class="process-intro">
+      <div class="section-label" style="margin-bottom:10px;">Step by Step</div>
+      <h2 class="section-title">How Water Gets<br><span>Clean</span></h2>
+      <p>Modern water treatment is a multi-stage process that systematically removes physical, chemical, and biological contaminants. Here is how each stage works and why it matters.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-num">01</div>
+        <div class="process-step-content">
+          <div class="step-tag">Stage One</div>
+          <h3>Coagulation & Flocculation</h3>
+          <p>Raw water often contains fine suspended particles — clay, silt, organic matter — that are too small to settle on their own. Coagulation involves adding a chemical coagulant (typically aluminium sulphate or ferric chloride) that neutralises the electrical charges on these particles, causing them to clump together. The gentle mixing process that follows, called flocculation, encourages these clumps to grow into larger, heavier particles called "floc".</p>
+          <p>The choice of coagulant dose and pH is critical and varies by source water quality. Overdosing wastes chemical and can leave residual aluminium in treated water. Under-dosing leaves turbidity and colour unresolved.</p>
+          <div class="step-facts"><span class="step-fact">Removes turbidity</span><span class="step-fact">Removes colour</span><span class="step-fact">Chemical dosing</span><span class="step-fact">pH dependent</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02</div>
+        <div class="process-step-content">
+          <div class="step-tag">Stage Two</div>
+          <h3>Sedimentation</h3>
+          <p>After flocculation, water flows slowly through large sedimentation tanks (also called clarifiers). Gravity causes the heavy floc particles to sink to the bottom as sludge, while clearer water rises to the surface and overflows into the next treatment stage. This process removes the bulk of suspended solids — typically 60–80% of turbidity — before filtration begins.</p>
+          <p>Some modern plants use dissolved air flotation (DAF) instead — injecting microscopic air bubbles that carry floc particles to the surface, where they are skimmed off. DAF is particularly effective for algae-laden water.</p>
+          <div class="step-facts"><span class="step-fact">Gravity settling</span><span class="step-fact">Removes floc</span><span class="step-fact">Sludge collection</span><span class="step-fact">DAF alternative</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03</div>
+        <div class="process-step-content">
+          <div class="step-tag">Stage Three</div>
+          <h3>Filtration</h3>
+          <p>Settled water passes through filter beds — layers of sand, gravel, and often anthracite or activated carbon — that trap remaining particles too fine to settle out. Rapid sand filters are the most common type in municipal treatment, capable of processing high flow rates. Slow sand filters also support biological filtration through a layer of microorganisms called the schmutzdecke that biologically degrades organics.</p>
+          <p>Membrane filtration (microfiltration, ultrafiltration) is increasingly used as a more absolute barrier — removing particles, protozoa like Cryptosporidium and Giardia, and even some viruses based on pore size alone.</p>
+          <div class="step-facts"><span class="step-fact">Sand filtration</span><span class="step-fact">Activated carbon</span><span class="step-fact">Membrane filtration</span><span class="step-fact">Removes protozoa</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">04</div>
+        <div class="process-step-content">
+          <div class="step-tag">Stage Four</div>
+          <h3>Disinfection</h3>
+          <p>Even after filtration, bacteria, viruses, and other pathogens may remain. Disinfection is the final kill step. Chlorination is the most widespread method globally — adding chlorine or chloramine that destroys microorganism cell walls. Chlorine also provides a disinfection residual throughout the distribution network.</p>
+          <p>UV disinfection uses ultraviolet light to damage pathogen DNA, preventing reproduction — without adding chemicals. Ozonation provides powerful disinfection and also oxidises taste and odour compounds. Many plants use a combination: UV or ozone as primary disinfection, with a low chlorine residual for distribution protection.</p>
+          <div class="step-facts"><span class="step-fact">Chlorination</span><span class="step-fact">UV irradiation</span><span class="step-fact">Ozonation</span><span class="step-fact">Residual protection</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">05</div>
+        <div class="process-step-content">
+          <div class="step-tag">Stage Five</div>
+          <h3>pH Correction & Stabilisation</h3>
+          <p>Treated water is adjusted to the correct pH (typically 7.0–8.5) before distribution. Corrosive water (low pH) will attack metal pipes and fittings, leaching lead and copper into drinking water. Alkaline water can form scale. Lime or caustic soda is typically added to raise pH; carbon dioxide or acid is used to lower it. Corrosion inhibitors such as orthophosphate may also be dosed.</p>
+          <div class="step-facts"><span class="step-fact">pH 7.0–8.5 target</span><span class="step-fact">Lime dosing</span><span class="step-fact">Corrosion control</span><span class="step-fact">Pipe protection</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">06</div>
+        <div class="process-step-content">
+          <div class="step-tag">Advanced</div>
+          <h3>Advanced Treatment: Reverse Osmosis</h3>
+          <p>For applications requiring ultra-pure water — pharmaceutical, electronics, boiler feed, or highly contaminated source water — reverse osmosis is employed. Water is forced under pressure through semi-permeable membranes with pores of approximately 0.0001 microns, rejecting dissolved salts, heavy metals, nitrates, fluoride, and most micro-pollutants. RO is also the core technology in seawater desalination plants.</p>
+          <p>RO requires thorough pre-treatment to prevent membrane fouling and scaling. A recovery rate of 70–85% is typical — meaning some water is lost as concentrate (reject). Energy consumption is higher than conventional treatment, though energy recovery devices have significantly reduced this in large installations.</p>
+          <div class="step-facts"><span class="step-fact">0.0001µm pores</span><span class="step-fact">Removes dissolved solids</span><span class="step-fact">Desalination</span><span class="step-fact">Ultra-pure output</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: FACILITY MANAGEMENT -->
+  <div class="edu-section" id="edu-facility">
+    <div class="process-intro">
+      <div class="section-label" style="margin-bottom:10px;">Beyond Water</div>
+      <h2 class="section-title">Understanding<br><span>Facility Management</span></h2>
+      <p>Facility management is the discipline of keeping the physical systems and spaces that support a building or estate running reliably — from generators and fire systems to cleaning schedules and landscaping. Here is how the discipline works and what to expect from a properly managed contract.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-num">01</div>
+        <div class="process-step-content">
+          <div class="step-tag">Foundations</div>
+          <h3>What Is Facility Management?</h3>
+          <p>Facility management is the coordinated operation and maintenance of the systems, spaces, and services that keep a building or estate functioning — electrical and mechanical plant, fire safety, cleaning, landscaping, waste, and security. It is distinct from construction: facility management begins after a building or estate is handed over, and continues for as long as it is occupied.</p>
+          <p>Facility services split into two broad categories: hard services, which are the physical, technical systems a site depends on — generators, HVAC, electrical distribution, fire systems, mechanical plant; and soft services, which cover day-to-day upkeep and occupant experience — cleaning, landscaping, waste management, and security supervision. Both categories need to operate in coordination, not as separate, uncoordinated contracts.</p>
+          <div class="step-facts"><span class="step-fact">Hard services</span><span class="step-fact">Soft services</span><span class="step-fact">Post-handover discipline</span><span class="step-fact">Coordinated delivery</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02</div>
+        <div class="process-step-content">
+          <div class="step-tag">Service Model</div>
+          <h3>Total Facility Management (TFM)</h3>
+          <p>Total Facility Management consolidates every hard and soft service under a single contract, a single on-site management team, and a single performance framework. Instead of a client managing separate contractors for generators, cleaning, security, and landscaping — each with its own standards, invoicing, and no shared accountability — a TFM provider takes ownership of outcomes across the entire site.</p>
+          <p>This matters most for institutions, estates, and large commercial facilities where service failures compound: a generator fault during a cleaning shift, or a fire system inspection missed because three different contractors assumed someone else was responsible. One accountable interface removes that risk.</p>
+          <div class="step-facts"><span class="step-fact">Single point of accountability</span><span class="step-fact">One SLA</span><span class="step-fact">Reduced vendor overhead</span><span class="step-fact">Consistent standards</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03</div>
+        <div class="process-step-content">
+          <div class="step-tag">Operations</div>
+          <h3>Preventive Maintenance & Asset Lifecycle</h3>
+          <p>Reactive maintenance — fixing equipment only after it fails — is the most expensive way to run a facility. Preventive maintenance follows a planned schedule of inspection, servicing, and part replacement based on manufacturer intervals and actual usage data, catching faults before they cause downtime or costly emergency repairs.</p>
+          <p>For mechanical and electrical assets specifically, this includes generator servicing and fuel management, electrical panel inspection and thermographic surveys, HVAC servicing cycles, and pump and motor performance monitoring. A documented maintenance history also protects asset value and simplifies insurance and compliance audits.</p>
+          <div class="step-facts"><span class="step-fact">Planned preventive maintenance</span><span class="step-fact">Thermographic surveys</span><span class="step-fact">Asset lifecycle tracking</span><span class="step-fact">Reduced downtime</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">04</div>
+        <div class="process-step-content">
+          <div class="step-tag">Accountability</div>
+          <h3>SLAs, KPIs & Performance Reporting</h3>
+          <p>Facility contracts only work when performance is measurable. Service Level Agreements (SLAs) define what "acceptable" looks like for every service line — response times for a fault call, cleaning frequency for a lobby, uptime targets for a generator. Key Performance Indicators (KPIs) track actual performance against those definitions over time, not just at contract signing.</p>
+          <p>A properly run facility management contract includes monthly performance reporting and quarterly reviews, giving clients visibility into what is working, what is not, and what needs to change — rather than relying on complaints as the only feedback mechanism.</p>
+          <div class="step-facts"><span class="step-fact">Documented SLAs</span><span class="step-fact">Tracked KPIs</span><span class="step-fact">Monthly reporting</span><span class="step-fact">Quarterly reviews</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">05</div>
+        <div class="process-step-content">
+          <div class="step-tag">Residential</div>
+          <h3>Estate & Residential Facility Management</h3>
+          <p>Gated estates, residential communities, and mixed-use developments have facility needs distinct from a single commercial building — common area maintenance, service charge coordination, resident enquiries, and community-level access control and security supervision, alongside the same hard-service needs as any other property.</p>
+          <p>Because residents are also the client, estate FM carries an additional layer of communication and rule enforcement that commercial facility management does not — service charge transparency and responsive resident support are often what determine whether a management contract is renewed.</p>
+          <div class="step-facts"><span class="step-fact">Common area maintenance</span><span class="step-fact">Service charge coordination</span><span class="step-fact">Resident support</span><span class="step-fact">Access control</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">06</div>
+        <div class="process-step-content">
+          <div class="step-tag">Our Model</div>
+          <h3>Why Water Treatment and Facility Management Sit Together</h3>
+          <p>Water treatment systems are themselves facility assets — pumps, dosing systems, filtration skids, and RO membranes all require the same preventive maintenance discipline as generators or HVAC. Managing them separately from the rest of a site's facility operations creates the same accountability gap that Total Facility Management is designed to close.</p>
+          <p>That is why we deliver both under one team: the engineers who design and install a water treatment system are the same organisation responsible for its ongoing operation, alongside the rest of a client's mechanical, electrical, and soft-service needs — one contract, one point of contact, one standard.</p>
+          <div class="step-facts"><span class="step-fact">Integrated delivery</span><span class="step-fact">Single provider</span><span class="step-fact">Shared maintenance discipline</span><span class="step-fact">One accountable team</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: PRODUCTS -->
+  <div class="edu-section" id="edu-products">
+    <div class="process-intro" style="padding-bottom:0;">
+      <div class="section-label" style="margin-bottom:10px;">Product Range</div>
+      <h2 class="section-title">Treatment<br><span>Equipment We Supply</span></h2>
+      <p>Avalanche Engineering supplies, installs, and maintains a complete range of water treatment equipment — from standalone residential units to large industrial systems. Here is what each product does and how to choose the right one.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg></div>
+          <div class="product-name">Multimedia Filters</div>
+          <div class="product-type">Filtration Equipment</div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-desc">Pressure vessels filled with layers of gravel, sand, and anthracite that progressively remove suspended solids, turbidity, iron, and manganese from water.</p>
+          <ul class="product-specs"><li>Flow rates from 0.5–500 m³/hr</li><li>Manual or automated backwash</li><li>Fibreglass or steel vessels available</li><li>Ideal for pre-treatment before RO or softeners</li></ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+          <div class="product-name">Water Softeners</div>
+          <div class="product-type">Ion Exchange Systems</div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-desc">Ion exchange resin systems that replace calcium and magnesium ions (hardness) with sodium ions, preventing limescale buildup in pipes, appliances, and industrial equipment.</p>
+          <ul class="product-specs"><li>Reduces hardness to &lt;50 mg/L CaCO₃</li><li>Automatic salt regeneration</li><li>Duplex systems for uninterrupted supply</li><li>Scale inhibitor dosing also available</li></ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-width="1.8"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+          <div class="product-name">UV Disinfection Units</div>
+          <div class="product-type">Disinfection Equipment</div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-desc">Ultraviolet light reactors that inactivate bacteria, viruses, and protozoa by damaging their DNA — with no chemicals, no taste impact, and no disinfection by-products.</p>
+          <ul class="product-specs"><li>254 nm low-pressure and medium-pressure lamps</li><li>NSF/ANSI 55 Class A certified units</li><li>UV dose monitoring and logging</li><li>Suitable for drinking water, pools, aquaculture</li></ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+          <div class="product-name">Reverse Osmosis Systems</div>
+          <div class="product-type">Membrane Filtration</div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-desc">Semi-permeable membrane systems producing high-purity water by removing dissolved salts, heavy metals, nitrates, and micro-pollutants under applied pressure.</p>
+          <ul class="product-specs"><li>99%+ rejection of dissolved solids</li><li>Domestic (50–200 LPD) to industrial (10,000+ m³/day)</li><li>FILMTEC and Hydranautics membrane options</li><li>Remote monitoring and auto-flush included</li></ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div>
+          <div class="product-name">Chemical Dosing Systems</div>
+          <div class="product-type">Chemical Treatment</div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-desc">Precision peristaltic and diaphragm dosing pumps for adding coagulants, disinfectants, pH correction chemicals, and scale inhibitors at accurately controlled rates.</p>
+          <ul class="product-specs"><li>Dosing rates from 0.1–1,000 L/hr</li><li>4–20 mA signal control integration</li><li>Calibration columns and anti-siphon valves included</li><li>ATEX rated versions for hazardous areas</li></ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg></div>
+          <div class="product-name">Activated Carbon Filters</div>
+          <div class="product-type">Adsorption Media</div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-desc">Granular activated carbon (GAC) filters adsorb chlorine, chloramines, taste and odour compounds, pesticides, pharmaceuticals, and organic micro-pollutants from water.</p>
+          <ul class="product-specs"><li>Coconut shell and coal-based carbon options</li><li>Removes chlorine taste and odour</li><li>Effective against pesticides and VOCs</li><li>Carbon reactivation service available</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="services-category-label" style="max-width:var(--max-w);margin-left:auto;margin-right:auto;margin-top:64px;padding-left:64px;padding-right:64px;">Facility Services</div>
+    <p style="max-width:var(--max-w);margin:16px auto 0;padding:0 64px;font-size:0.95rem;color:var(--text-2);line-height:1.8;">Beyond equipment supply, we deliver the operational services that keep facilities running.</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 3L4 14h6l-1 7 9-11h-6l1-7z"/></svg></div>
+          <div class="product-name">Technical Operations</div>
+          <div class="product-type">Hard Services</div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-desc">Ongoing operation and maintenance of water systems, mechanical and electrical plant, fire safety equipment, and structural infrastructure. Delivered under scheduled service contracts or full facility management engagements.</p>
+          <ul class="product-specs"><li>Water systems operation and monitoring</li><li>M&E preventive maintenance</li><li>Fire safety inspection and testing</li><li>Structural and plumbing upkeep</li></ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 13l.75 2.25L22 16l-2.25.75L19 19l-.75-2.25L16 16l2.25-.75L19 13z"/></svg></div>
+          <div class="product-name">Environmental & Hygiene Operations</div>
+          <div class="product-type">Soft Services</div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-desc">Day-to-day services that maintain facility hygiene, presentation, and environmental standards — from cleaning and horticulture to waste management and pest control.</p>
+          <ul class="product-specs"><li>Cleaning and janitorial</li><li>Horticulture and grounds management</li><li>Waste segregation and disposal</li><li>Integrated pest management</li></ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <div class="product-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></div>
+          <div class="product-name">Residential & Community Operations</div>
+          <div class="product-type">Estate Services</div>
+        </div>
+        <div class="product-card-body">
+          <p class="product-desc">Full-scope management of residential estates and mixed-use developments — covering common area maintenance, resident services, access control, and contractor coordination under a single accountable team.</p>
+          <ul class="product-specs"><li>Common area maintenance</li><li>Resident services and support</li><li>Access control and security coordination</li><li>Contractor supervision and management</li></ul>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin:8px 0 56px;">
+      <a class="service-link" style="justify-content:center;" onclick="switchEduTab('facility',null)">Learn more about our facility management approach →</a>
+    </div>
+  </div>
+
+  <!-- TAB: QUALITY -->
+  <div class="edu-section" id="edu-quality">
+    <div class="quality-section">
+      <div class="section-label" style="margin-bottom:10px;">Standards & Testing</div>
+      <h2 class="section-title">Understanding<br><span>Water Quality</span></h2>
+      <p style="font-size:0.95rem;color:var(--text-2);line-height:1.8;max-width:680px;">Water quality is defined by physical, chemical, and microbiological parameters. Understanding these parameters helps you know what your water treatment system must achieve and how to verify it.</p>
+      <div class="quality-grid">
+        <div class="quality-card">
+          <div class="quality-card-title">Physical Parameters</div>
+          <p>Physical parameters describe the appearance and feel of water. Turbidity (cloudiness) is one of the most important — it indicates suspended particles and can shield microorganisms from disinfection. Colour, temperature, and taste/odour are also assessed. These are often the first signs of a problem.</p>
+        </div>
+        <div class="quality-card">
+          <div class="quality-card-title">Chemical Parameters</div>
+          <p>Chemical parameters include pH, hardness, dissolved oxygen, total dissolved solids (TDS), nitrates, fluoride, heavy metals (lead, arsenic, mercury), and organic compounds. Each has a guideline value set by WHO or national regulators. Exceeding these can have serious health implications.</p>
+        </div>
+        <div class="quality-card">
+          <div class="quality-card-title">Microbiological Parameters</div>
+          <p>Microbiological safety is the most critical aspect of drinking water quality. Indicator organisms — E. coli, total coliforms, and Enterococci — are routinely tested. Their presence indicates faecal contamination and the potential presence of pathogenic bacteria, viruses, and protozoa such as Cryptosporidium and Giardia.</p>
+        </div>
+        <div class="quality-card">
+          <div class="quality-card-title">Water Quality Standards</div>
+          <p>In Nigeria, water quality standards are set by the National Environmental Standards and Regulations Enforcement Agency (NESREA) and the Standard Organisation of Nigeria (SON). These align closely with WHO Guidelines for Drinking-water Quality. Our systems are designed to meet or exceed these standards.</p>
+        </div>
+      </div>
+      <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--navy);margin-top:56px;margin-bottom:16px;">Key Drinking Water Parameters <span style="color:var(--sky);">— Quick Reference</span></h3>
+      <table class="quality-table">
+        <thead><tr><th>Parameter</th><th>WHO Guideline</th><th>SON Limit</th><th>Unit</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Turbidity</td><td>&lt; 1</td><td>&lt; 5</td><td>NTU</td><td><span class="badge-safe">Safe</span></td></tr>
+          <tr><td>pH</td><td>6.5 – 8.5</td><td>6.5 – 8.5</td><td>—</td><td><span class="badge-safe">Safe</span></td></tr>
+          <tr><td>Total Dissolved Solids</td><td>&lt; 600</td><td>&lt; 500</td><td>mg/L</td><td><span class="badge-safe">Safe</span></td></tr>
+          <tr><td>Nitrates (NO₃)</td><td>&lt; 50</td><td>&lt; 50</td><td>mg/L</td><td><span class="badge-warn">Monitor</span></td></tr>
+          <tr><td>Fluoride</td><td>1.5</td><td>1.5</td><td>mg/L</td><td><span class="badge-warn">Monitor</span></td></tr>
+          <tr><td>Arsenic</td><td>0.01</td><td>0.01</td><td>mg/L</td><td><span class="badge-warn">Monitor</span></td></tr>
+          <tr><td>Lead</td><td>0.01</td><td>0.01</td><td>mg/L</td><td><span class="badge-warn">Monitor</span></td></tr>
+          <tr><td>E. coli</td><td>0</td><td>0</td><td>CFU/100mL</td><td><span class="badge-safe">Safe</span></td></tr>
+          <tr><td>Total Coliforms</td><td>0</td><td>0</td><td>CFU/100mL</td><td><span class="badge-safe">Safe</span></td></tr>
+          <tr><td>Residual Chlorine</td><td>0.2 – 0.5</td><td>0.2 – 0.5</td><td>mg/L</td><td><span class="badge-safe">Safe</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB: GLOSSARY -->
+  <div class="edu-section" id="edu-glossary">
+    <div class="process-intro" style="padding-bottom:0;">
+      <div class="section-label" style="margin-bottom:10px;">Terminology</div>
+      <h2 class="section-title">Water Treatment<br><span>Glossary</span></h2>
+      <p>Key terms explained clearly — so you understand what our engineers are talking about and what your system documentation means.</p>
+    </div>
+    <div class="glossary-grid">
+      <div class="glossary-item"><div class="glossary-term">Turbidity</div><div class="glossary-def">The cloudiness or haziness of water caused by suspended particles. Measured in Nephelometric Turbidity Units (NTU). High turbidity can protect microorganisms from disinfection and indicates contamination.</div></div>
+      <div class="glossary-item"><div class="glossary-term">TDS — Total Dissolved Solids</div><div class="glossary-def">The total concentration of all dissolved substances in water, including minerals, salts, and metals. Measured in mg/L or ppm. High TDS can cause scale, corrosion, and taste issues.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Coagulant</div><div class="glossary-def">A chemical (such as aluminium sulphate or ferric chloride) added to water to neutralise the charge on suspended particles, causing them to clump together into floc for easier removal.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Floc / Flocculation</div><div class="glossary-def">Floc refers to the clumped particles formed after coagulation. Flocculation is the gentle mixing process that encourages small floc particles to collide and form larger, heavier aggregates that settle more easily.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Reverse Osmosis (RO)</div><div class="glossary-def">A membrane filtration process using semi-permeable membranes and applied pressure to remove dissolved salts, heavy metals, and micro-pollutants. Can reduce TDS by 95–99%.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Hardness</div><div class="glossary-def">The concentration of calcium and magnesium ions in water. Hard water forms limescale in pipes and appliances. Measured in mg/L as CaCO₃ or in German degrees (°dH). Treated by ion exchange softeners or scale inhibitors.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Disinfection By-Products (DBPs)</div><div class="glossary-def">Compounds formed when disinfectants (especially chlorine) react with natural organic matter in water. Examples include trihalomethanes (THMs) and haloacetic acids. Minimised through optimised treatment upstream of disinfection.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Ion Exchange</div><div class="glossary-def">A process where unwanted ions in water are exchanged for more acceptable ones held on a resin. Used in water softening (Ca²⁺/Mg²⁺ replaced with Na⁺) and in demineralisation (producing ultrapure water for industrial use).</div></div>
+      <div class="glossary-item"><div class="glossary-term">Membrane Flux</div><div class="glossary-def">The flow of water through a membrane surface per unit area per unit time, typically expressed as L/m²/hr (LMH). A key operational parameter in membrane systems — too high causes fouling; too low reduces efficiency.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Backwashing</div><div class="glossary-def">The process of reversing water flow through a filter bed to dislodge and flush out trapped solids. Essential maintenance for sand filters, multimedia filters, and activated carbon units to restore filtration capacity.</div></div>
+      <div class="glossary-item"><div class="glossary-term">SCADA</div><div class="glossary-def">Supervisory Control and Data Acquisition. A computer system used to remotely monitor and control water treatment plant operations — sensors, pumps, valves, chemical dosing — and log performance data in real time.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Chlorine Residual</div><div class="glossary-def">The amount of free or combined chlorine remaining in treated water as it travels through the distribution network. Maintained at 0.2–0.5 mg/L to prevent recontamination and ensure microbiological safety at the point of use.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Total Facility Management (TFM)</div><div class="glossary-def">A service model where every hard and soft facility service — M&E, cleaning, security, landscaping, waste — is delivered under one contract, one management team, and one performance framework, rather than multiple uncoordinated vendors.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Hard Services / Soft Services</div><div class="glossary-def">Hard services are a facility's physical, technical systems — generators, HVAC, electrical, fire safety, mechanical plant. Soft services cover day-to-day upkeep and occupant experience — cleaning, landscaping, waste, and security supervision.</div></div>
+      <div class="glossary-item"><div class="glossary-term">SLA — Service Level Agreement</div><div class="glossary-def">A documented agreement defining the standard a facility service must meet — response times, cleaning frequency, generator uptime — against which actual performance is measured and reported.</div></div>
+      <div class="glossary-item"><div class="glossary-term">KPI — Key Performance Indicator</div><div class="glossary-def">A measurable value tracked over time to assess whether a facility service is meeting its SLA — for example, average fault-response time or generator uptime percentage — reported to clients on a regular cycle.</div></div>
+      <div class="glossary-item"><div class="glossary-term">PPM — Planned Preventive Maintenance</div><div class="glossary-def">A scheduled programme of inspection, servicing, and part replacement carried out at set intervals — based on manufacturer guidance and usage data — to catch faults before they cause downtime or failure.</div></div>
+    </div>
+  </div>
+
+  <div class="cta-band" style="margin-top:0;">
+    <div class="cta-band-inner">
+      <div><div class="cta-band-title">Have a specific<br><span>water challenge?</span></div><p class="cta-band-sub">Our engineers can assess your source water quality and recommend the right treatment solution for your application.</p></div>
+      <div class="cta-band-actions"><button class="btn-white" onclick="navigate('contact')">Talk to an Engineer</button></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner cols-5">
+      <div class="footer-brand"><div class="nav-logo-main">Aval<span>anche</span> <span style="color:rgba(255,255,255,0.4);font-weight:300;">Engineering</span></div><p class="footer-tagline">Delivering clean water engineering solutions across municipal, industrial, and residential sectors.</p></div>
+      <div><div class="footer-col-title">Water Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Municipal</a></li><li><a onclick="navigate('services')">Industrial</a></li><li><a onclick="navigate('services')">Residential</a></li><li><a onclick="navigate('services')">Maintenance</a></li></ul></div>
+      <div><div class="footer-col-title">Facility Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Total FM</a></li><li><a onclick="navigate('services')">Estate FM</a></li><li><a onclick="navigate('services')">M&E Operations</a></li></ul></div>
+      <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a onclick="navigate('about')">About Us</a></li><li><a onclick="navigate('education')">Education Hub</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Get in Touch</div><ul class="footer-links"><li>12, Landbridge Avenue, Oniru Estates, Victoria Island, Lagos, Nigeria</li><li><a href="tel:+2342012954757">+234 201 295 4757</a></li><li><a href="mailto:info@avalanche-engs.com">info@avalanche-engs.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 Avalanche Engineering. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════
+     ABOUT
+══════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero-section">
+    <div class="about-hero-inner">
+      <div class="section-label" style="color:var(--sky-light);">Our Story</div>
+      <h1 class="about-big-title">Built on the belief that <span>clean water</span> and reliable facilities are engineering commitments.</h1>
+    </div>
+  </div>
+  <section class="about-story">
+    <div class="section about-story-grid">
+      <div class="about-story-text">
+        <h3>Who We Are</h3>
+        <p>Avalanche Engineering Services Limited is a Nigerian water treatment, mechanical and electrical, and facility management company operating from Victoria Island, Lagos. The business was established in 2001 as Avalanche Koncept, delivering engineered water treatment solutions to homes, hotels, schools, offices, and industrial facilities across Nigeria — a market in which reliably potable water, as defined by World Health Organization guidelines, remains difficult to source.</p>
+        <p>Over the following two decades, the scope of the business expanded from water treatment into a broader engineering and facility management offer, driven by client demand for a single, accountable provider capable of designing, installing, and operating integrated systems.</p>
+        <p>In 2023, the business was formally incorporated as Avalanche Engineering Services Limited, taking over the operations of Avalanche Koncept without dilution of ownership. The company now enters its 25th year of continuous operation, with clients spanning residential estates, educational institutions, food and beverage manufacturers, hotels, and commercial properties.</p>
+        <p>From our base in Victoria Island, we design, supply, install, commission, maintain, and operate water treatment and facility systems across the full spectrum of scale and application. Our current portfolio includes municipal-scale treatment plants, industrial process and effluent systems, institutional water and facility management contracts, and residential filtration installations.</p>
+        <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="navigate('contact')">Get in Touch</button>
+          <button class="btn-outline" onclick="navigate('services')">Our Services</button>
+        </div>
+      </div>
+      <div class="about-story-text">
+        <h3>Our Approach</h3>
+        <p>We believe engineering — whether in water systems or facility operations — should be transparent, practical, and built around the specific characteristics of the site being served. There is no single solution. A borehole in Lagos has different challenges from river water in the Niger Delta or industrial effluent from a food processing plant. An estate in Ikeja has different operational demands from a boarding school in Abeokuta or a food manufacturer in Ibadan.</p>
+        <p>Every water engagement begins with thorough source water analysis. Every facility engagement begins with a documented site assessment and risk register. We test and measure before we design — because a system engineered around actual data will always outperform one built on assumptions.</p>
+        <p>Our designs are modular and scalable, allowing systems to be expanded as demand grows without complete redesign. Our facility contracts are structured around documented Service Level Agreements (SLAs), measurable Key Performance Indicators (KPIs), and monthly performance reporting — because facility management works when it is measurable and accountable.</p>
+        <p>We are also committed to technology transfer and operational continuity. For every project we deliver, we train the operators who will run the system long after our engineers have left the site. Clean water and reliable facilities require not just the right equipment, but the right people running them.</p>
+      </div>
+    </div>
+  </section>
+  <section class="certifications" style="background:var(--grey-1);">
+    <div class="section">
+      <div class="section-label">Standards We Meet</div>
+      <h2 class="section-title">Certified &<br><span>Accredited</span></h2>
+      <div class="certs-grid">
+        <div class="cert-item"><div class="cert-icon">WHO</div><div class="cert-name">WHO Standards</div><div class="cert-body">Drinking Water Guidelines</div></div>
+        <div class="cert-item"><div class="cert-icon">SON</div><div class="cert-name">SON Compliant</div><div class="cert-body">Nigeria Standards</div></div>
+        <div class="cert-item"><div class="cert-icon">COREN</div><div class="cert-name">COREN Registered</div><div class="cert-body">Council for Engineering</div></div>
+        <div class="cert-item"><div class="cert-icon">ISO</div><div class="cert-name">ISO 9001, 14001, 45001</div><div class="cert-body">Quality, Environmental, HSE</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="values-section">
+    <div class="section">
+      <div class="section-label">What Drives Us</div>
+      <h2 class="section-title">Our Core<br><span>Values</span></h2>
+      <div class="values-grid">
+        <div class="value-card"><div class="value-card-icon"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><div class="value-card-title">VISION</div><p>To deliver water treatment and facility management solutions engineered to international standards, with the operational discipline and response times that reflect the stakes of our clients' work.</p></div>
+        <div class="value-card"><div class="value-card-icon"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div><div class="value-card-title">MISSION</div><p>To provide considered engineering and dependable facility services, delivered with the discipline, accountability, and long-term partnership our clients rely on.</p></div>
+        <div class="value-card"><div class="value-card-icon"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></div><div class="value-card-title">OUR PEOPLE</div><p>Our team combines engineers with hands-on field operators. We recruit for technical judgement as much as for qualification, and we invest continuously in training so that our people can respond to the specific characteristics of each site and each system they manage.
+The management team brings sector experience spanning water treatment, mechanical and electrical systems, industrial process engineering, and integrated facility operations. The organisational structure is aligned to the operational and service needs of each client segment we serve, ensuring accountability at every level of delivery.
+Long-term client retention and growth by referral remain our two most reliable indicators of performance, and we manage the business against both.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-band">
+    <div class="cta-band-inner">
+      <div><div class="cta-band-title">Let's solve your<br><span>water or facility challenge.</span></div><p class="cta-band-sub">Tell us about your project — we'll provide a detailed technical proposal at no cost.</p></div>
+      <div class="cta-band-actions"><button class="btn-white" onclick="navigate('contact')">Request a Proposal</button></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner cols-5">
+      <div class="footer-brand"><div class="nav-logo-main">Aval<span>anche</span> <span style="color:rgba(255,255,255,0.4);font-weight:300;">Engineering</span></div><p class="footer-tagline">Delivering clean water engineering solutions across municipal, industrial, and residential sectors.</p></div>
+      <div><div class="footer-col-title">Water Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Municipal</a></li><li><a onclick="navigate('services')">Industrial</a></li><li><a onclick="navigate('services')">Residential</a></li><li><a onclick="navigate('services')">Maintenance</a></li></ul></div>
+      <div><div class="footer-col-title">Facility Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Total FM</a></li><li><a onclick="navigate('services')">Estate FM</a></li><li><a onclick="navigate('services')">M&E Operations</a></li></ul></div>
+      <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a onclick="navigate('about')">About Us</a></li><li><a onclick="navigate('education')">Education Hub</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Get in Touch</div><ul class="footer-links"><li>12, Landbridge Avenue, Oniru Estates, Victoria Island, Lagos, Nigeria</li><li><a href="tel:+2342012954757">+234 201 295 4757</a></li><li><a href="mailto:info@avalanche-engs.com">info@avalanche-engs.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 Avalanche Engineering. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════════════════
+     CONTACT
+══════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero" style="background:var(--navy);padding:calc(var(--nav-h) + 80px) 64px 80px;">
+    <div class="contact-hero-inner" style="max-width:var(--max-w);margin:0 auto;">
+      <div class="section-label" style="color:var(--sky-light);">Let's Talk</div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(3rem,6vw,5.5rem);font-weight:800;text-transform:uppercase;line-height:0.95;color:var(--white);">Talk to Our<br><span style="color:var(--sky);">Engineers</span></h1>
+      <p style="font-size:0.95rem;color:rgba(255,255,255,0.5);max-width:500px;line-height:1.75;margin-top:16px;">Whether you have a project inquiry, technical question, or need emergency support — our team is ready to help.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="contact-layout">
+      <div>
+        <div class="section-label">Find Us</div>
+        <h2 class="section-title" style="font-size:2rem;">Get in<br><span>Touch</span></h2>
+        <div class="contact-details">
+          <div class="contact-detail-block"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><div><strong>Address</strong><span>12,Landbridge Avenue, Oniru Estates Victoria Island, Lagos, Nigeria</span></div></div>
+          <div class="contact-detail-block"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><div><strong>Phone</strong><span>+234 201 295 4757</span></div></div>
+          <div class="contact-detail-block"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div><strong>Email</strong><span><a href="mailto:info@avalanche-engs.com">info@avalanche-engs.com</a></span></div></div>
+          <div class="contact-detail-block"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div><strong>Office Hours</strong><span>Monday – Friday: 8:00am – 6:00pm<br>24/7 Emergency Line Available</span></div></div>
+        </div>
+        <div class="contact-map"><span class="contact-map-text">Map — Lagos, Nigeria</span></div>
+      </div>
+      <div class="contact-form-card">
+        <div class="contact-form-title">Send a Message</div>
+        <div class="contact-form-sub">We respond to all enquiries within one business day.</div>
+        <div id="av-form">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="First name" id="av-fname"></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" placeholder="Last name" id="av-lname"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="your@email.com" id="av-email"></div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input type="tel" class="form-input" placeholder="+234 000 000 0000" id="av-phone"></div>
+          <div class="form-group"><label class="form-label">Enquiry Type</label>
+            <select class="form-select" id="av-type">
+              <option value="" disabled selected>Select enquiry type</option>
+              <option>Municipal Water Treatment Project</option>
+              <option>Industrial Wastewater System</option>
+              <option>Residential Water System</option>
+              <option>Total Facility Management Contract</option>
+              <option>Estate / Residential FM</option>
+              <option>M&E Operations Support</option>
+              <option>Maintenance / Service Request</option>
+              <option>Technical Consultation</option>
+              <option>Product Enquiry</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Project Details</label><textarea class="form-textarea" placeholder="Describe your project or question — include location, water source, and capacity requirements if known." id="av-message"></textarea></div>
+          <button class="btn-primary" style="width:100%;text-align:center;" id="av-submit" onclick="submitAvContact()">Send Enquiry →</button>
+        </div>
+        <div class="form-success" id="av-success">
+          <div class="form-success-title">Message Received</div>
+          <p class="form-success-msg">Thank you for contacting Avalanche Engineering. One of our engineers will respond to your enquiry within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-inner cols-5">
+      <div class="footer-brand"><div class="nav-logo-main">Aval<span>anche</span> <span style="color:rgba(255,255,255,0.4);font-weight:300;">Engineering</span></div><p class="footer-tagline">Delivering clean water engineering solutions across municipal, industrial, and residential sectors.</p></div>
+      <div><div class="footer-col-title">Water Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Municipal</a></li><li><a onclick="navigate('services')">Industrial</a></li><li><a onclick="navigate('services')">Residential</a></li><li><a onclick="navigate('services')">Maintenance</a></li></ul></div>
+      <div><div class="footer-col-title">Facility Services</div><ul class="footer-links"><li><a onclick="navigate('services')">Total FM</a></li><li><a onclick="navigate('services')">Estate FM</a></li><li><a onclick="navigate('services')">M&E Operations</a></li></ul></div>
+      <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a onclick="navigate('about')">About Us</a></li><li><a onclick="navigate('education')">Education Hub</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Get in Touch</div><ul class="footer-links"><li>12, Landbridge Avenue, Oniru Estates, Victoria Island, Lagos, Nigeria</li><li><a href="tel:+2342012954757">+234 201 295 4757</a></li><li><a href="mailto:info@avalanche-engs.com">info@avalanche-engs.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 Avalanche Engineering. All Rights Reserved.</p></div>
+  </footer>
+</div>
+
+
+<script>
+// NAV
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const t=document.getElementById('page-'+page);
+  if(t){t.classList.add('active','page-in');setTimeout(()=>t.classList.remove('page-in'),400);}
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.page===page));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function openMobileNav(){document.getElementById('mobileNav').classList.add('open');document.getElementById('menuToggle').classList.add('open');}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('menuToggle').classList.remove('open');}
+function toggleMobileNav(){document.getElementById('mobileNav').classList.contains('open')?closeMobileNav():openMobileNav();}
+
+// GALLERY
+function filterGallery(cat,btn){
+  document.querySelectorAll('#page-gallery .gallery-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#galleryGrid .gallery-item').forEach(item=>{
+    item.style.display=(cat==='all'||item.dataset.cat===cat)?'':'none';
+  });
+}
+let galleryIndex=0;
+function openLightbox(idx){
+  galleryIndex=idx;
+  showLightboxImage();
+  document.getElementById('galleryLightbox').classList.add('open');
+}
+function closeLightbox(){
+  document.getElementById('galleryLightbox').classList.remove('open');
+}
+function navLightbox(dir){
+  const items=document.querySelectorAll('#galleryGrid .gallery-item');
+  galleryIndex=(galleryIndex+dir+items.length)%items.length;
+  showLightboxImage();
+}
+function showLightboxImage(){
+  const items=document.querySelectorAll('#galleryGrid .gallery-item');
+  const item=items[galleryIndex];
+  if(!item)return;
+  const bg=item.querySelector('.gallery-img').style.backgroundImage.slice(5,-2);
+  document.getElementById('galleryLightboxImg').src=bg;
+  document.getElementById('galleryLightboxCat').textContent=item.querySelector('.gallery-cat').textContent;
+  document.getElementById('galleryLightboxTitle').textContent=item.querySelector('.gallery-title').textContent;
+  document.getElementById('galleryLightboxLoc').textContent=item.querySelector('.gallery-loc').textContent;
+}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('galleryLightbox').classList.contains('open'))return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowLeft')navLightbox(-1);
+  if(e.key==='ArrowRight')navLightbox(1);
+});
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);
+});
+
+// EDUCATION TABS
+function switchEduTab(tab,btn){
+  const alreadyOnEducation = document.getElementById('page-education').classList.contains('active');
+  if(!alreadyOnEducation){
+    navigate('education');
+  }
+  document.querySelectorAll('.edu-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.edu-tab').forEach(t=>t.classList.remove('active'));
+  const s=document.getElementById('edu-'+tab);
+  if(s)s.classList.add('active');
+  if(btn)btn.classList.add('active');
+  else{
+    document.querySelectorAll('.edu-tab').forEach(t=>{
+      if(t.getAttribute('onclick')&&t.getAttribute('onclick').includes("'"+tab+"'"))t.classList.add('active');
+    });
+  }
+  if(!alreadyOnEducation){
+    setTimeout(()=>window.scrollTo({top:document.querySelector('.edu-tabs').offsetTop-76,behavior:'smooth'}),100);
+  }
+}
+
+// HERO CANVAS
+// NOTIFICATION
+function notify(msg){
+  const el=document.getElementById('notification');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3500);
+}
+
+// CONTACT FORM
+const AV_CONTACT_EMAIL='info@avalanche-engs.com';
+async function submitAvContact(){
+  const fname=document.getElementById('av-fname').value.trim();
+  const email=document.getElementById('av-email').value.trim();
+  const msg=document.getElementById('av-message').value.trim();
+  if(!fname){notify('Please enter your first name.');return;}
+  if(!email||!email.includes('@')){notify('Please enter a valid email.');return;}
+  if(!msg){notify('Please describe your project.');return;}
+  const lname=document.getElementById('av-lname').value.trim();
+  const btn=document.getElementById('av-submit');
+  const btnText=btn.textContent;
+  btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const res=await fetch('https://formsubmit.co/ajax/'+AV_CONTACT_EMAIL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        _subject:'New website enquiry',
+        name:(fname+' '+lname).trim(),
+        email:email,
+        phone:document.getElementById('av-phone').value.trim(),
+        enquiry_type:document.getElementById('av-type').value,
+        message:msg
+      })
+    });
+    const data=await res.json();
+    if(!res.ok||String(data.success)!=='true')throw new Error(data.message||'Send failed');
+    document.getElementById('av-form').style.display='none';
+    document.getElementById('av-success').style.display='block';
+    notify('Enquiry submitted. We\'ll be in touch soon.');
+  }catch(err){
+    console.error('Contact form:',err);
+    notify('Sorry, your message could not be sent. Please email '+AV_CONTACT_EMAIL+'.');
+  }finally{
+    btn.disabled=false;btn.textContent=btnText;
+  }
+}
+</script>
+
+</body>
+</html>
